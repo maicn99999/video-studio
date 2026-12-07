@@ -1,0 +1,2 @@
+# Optional: LLM summaries (TREND_SCOUT_LLM=anthropic)
+anthropic

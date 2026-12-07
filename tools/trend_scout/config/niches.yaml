@@ -1,0 +1,50 @@
+# Cấu hình ngách cho trend scout. Mỗi mục trong `channels` = 1 kênh của mình,
+# mỗi ngày sinh ra reports/<slug>/<YYYY-MM-DD>.md + .csv
+#
+# Chi phí quota mỗi keyword = số windows_days × số orders × 100 đơn vị
+# (mặc định 2 × 2 × 100 = 400). Chạy `python -m trend_scout estimate` để xem trước.
+
+report_timezone: Asia/Ho_Chi_Minh
+
+quota:
+  daily_limit_per_key: 10000   # quota mặc định của YouTube Data API v3
+  safety_margin: 500           # chừa lại cho mỗi key, không dùng hết
+
+cache:                          # thời gian giữ cache (giờ)
+  search_hours: 12
+  videos_hours: 6
+  channels_hours: 24
+  playlist_hours: 12
+  transcript_hours: 168
+
+defaults:                       # áp dụng cho mọi kênh, kênh có thể ghi đè
+  region: VN                    # regionCode
+  language: vi                  # relevanceLanguage
+  timezone: Asia/Ho_Chi_Minh    # để tính khung giờ đăng
+  windows_days: [7, 30]         # publishedAfter = 7 và 30 ngày trước
+  orders: [viewCount, date]     # order=viewCount và order=date
+  max_results: 25               # số video lấy mỗi lượt search (1–50)
+  top_n: 20                     # số video hot đưa vào báo cáo
+  transcript_top_n: 5           # lấy phụ đề cho N video đầu
+  transcript_languages: [vi, en]
+  outlier_sample: 15            # số video gần nhất của kênh để tính median (10–20)
+  max_baseline_channels: 40     # tối đa số kênh được tính outlier mỗi lần chạy
+  min_views: 0
+
+channels:
+  # Ví dụ — thay bằng kênh/ngách thật của bạn.
+  - slug: bep-nha-nhanh
+    name: Bếp Nhà Nhanh
+    niche: Nấu ăn nhanh tại nhà
+    keywords:
+      - nấu ăn nhanh
+      - món ăn sáng dễ làm
+      - meal prep tiết kiệm
+
+  - slug: tai-chinh-ca-nhan
+    name: Tiền Thông Minh
+    niche: Tài chính cá nhân
+    keywords:
+      - quản lý chi tiêu
+      - tiết kiệm tiền lương
+    top_n: 15
