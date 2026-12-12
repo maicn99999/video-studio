@@ -95,8 +95,10 @@ export function printableHtml(debate) {
   h1 { font-size: 18pt; border-bottom: 2px solid #2f5bd3; padding-bottom: 4px; page-break-after: avoid; }
   h2 { font-size: 14pt; color: #2f5bd3; page-break-after: avoid; }
   h3 { font-size: 12pt; page-break-after: avoid; }
-  table { border-collapse: collapse; width: 100%; margin: 8px 0; page-break-inside: auto; font-size: 9.5pt; }
-  th, td { border: 1px solid #c9d1dc; padding: 4px 6px; vertical-align: top; }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0; page-break-inside: auto; font-size: 8.5pt; line-height: 1.4; }
+  th, td { border: 1px solid #c9d1dc; padding: 3px 5px; vertical-align: top; }
+  /* Không bẻ từng chữ trong cột hẹp ("Người / vận / hành"): cột có chiều rộng tối thiểu, chỉ ngắt ở khoảng trắng */
+  th, td { min-width: 16mm; word-break: normal; overflow-wrap: break-word; }
   th { background: #eef2fb; }
   tr { page-break-inside: avoid; }
   pre { white-space: pre-wrap; word-break: break-word; background: #f5f7fa; padding: 8px; font-size: 8.5pt; }
